@@ -7,118 +7,60 @@
 
 import SwiftUI
 
-/**
- This is where we will deep dive into Tasks and how we can use them with async and await more!
- */
-class TasksViewModel : ObservableObject {
-    
-    @Published var image: UIImage? = nil
-    @Published var image2: UIImage? = nil
-    
-    func fetchImage() async {
+@MainActor
+final class TasksViewModel: ObservableObject {
+    @Published private(set) var images: [UIImage] = []
+    @Published private(set) var errorMessage: String?
+
+    func fetchImages() async {
+        errorMessage = nil
         do {
-            guard let url = URL(string: "https://picsum.photos/200") else { return }
-            let (data, _) = try await URLSession.shared.data(from: url, delegate: nil)
-            await MainActor.run {
-                let image = UIImage(data: data)
-                self.image = image
-            }
+            async let first = DataManager(photoID: 10).downloadWithAsyncAwait()
+            async let second = DataManager(photoID: 20).downloadWithAsyncAwait()
+            let loadedImages = try await [first, second]
+            try Task.checkCancellation()
+            images = loadedImages
         } catch {
-            print(error.localizedDescription)
-        }
-        
-        /**
-         try Task.checkCancellation() to check for cancellation on certain tasks when the task is long.
-         */
-    }
-    
-    func fetchImage2() async {
-        do {
-            guard let url = URL(string: "https://picsum.photos/200") else { return }
-            let (data, _) = try await URLSession.shared.data(from: url, delegate: nil)
-            await MainActor.run {
-                let image2 = UIImage(data: data)
-                self.image2 = image2
+            if !Task.isCancelled {
+                errorMessage = error.localizedDescription
             }
-        } catch {
-            print(error.localizedDescription)
         }
     }
-    
 }
 
-/**
- Priority is very dependent on what it is you are trying to accomplish.
- 
- We can also cancel tasks with .cancel() method. However, SwiftUI automatically cancels
- the task if the view disappears before the action completes. You might have to check for cancellation
- when you have a long task.
- 
- We can also call task using .task {} instead of Task.
- */
 struct TasksInDepth: View {
-    
     @StateObject private var viewModel = TasksViewModel()
-    
+
     var body: some View {
         VStack {
-            if let image = viewModel.image {
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 200, height: 200)
-            }
-            if let image2 = viewModel.image2 {
-                Image(uiImage: image2)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 200, height: 200)
-            }
-        }.onAppear { // Tasks have multiple different priority options and they depend on order:
-            // we could use .task {} also.
-            Task(priority: .low) {
-                try? await Task.sleep(nanoseconds: 1_000_000_000) // just a sleep example
-                print("Low: \(Thread.current) : \(Task.currentPriority)")
-            }
-            Task(priority: .medium) {
-                await Task.yield() // we can also yield to certain priorities.
-                print("Medium: \(Thread.current) : \(Task.currentPriority)")
-            }
-            Task(priority: .high) {
-                print("High: \(Thread.current) : \(Task.currentPriority)")
-                
-                /*
-                 Child tasks have the same priority and properties as the parent.
-                 */
-                Task {
-                    print("Child task: \(Thread.current) : \(Task.currentPriority)")
-                }
-                /*
-                 Child tasks can also be detached, however it is not recommended by Apple.
-                 */
-                Task.detached() {
-                    print("Child task: \(Thread.current) : \(Task.currentPriority)")
+            if let error = viewModel.errorMessage {
+                Text(error)
+            } else if viewModel.images.isEmpty {
+                ProgressView("Downloading images")
+            } else {
+                ForEach(viewModel.images.indices, id: \.self) { index in
+                    Image(uiImage: viewModel.images[index])
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 200, height: 200)
                 }
             }
-            Task(priority: .background) {
-                print("Background: \(Thread.current) : \(Task.currentPriority)")
+        }
+        .task {
+            await logTaskPriorities()
+            await viewModel.fetchImages()
+        }
+    }
+
+    /// Logs observed priority because scheduling order can change between runs.
+    private func logTaskPriorities() async {
+        await withTaskGroup(of: Void.self) { group in
+            group.addTask(priority: .low) {
+                print("Low request: \(Task.currentPriority)")
             }
-            Task(priority: .utility) {
-                print("Utility: \(Thread.current) : \(Task.currentPriority)")
+            group.addTask(priority: .high) {
+                print("High request: \(Task.currentPriority)")
             }
-            Task(priority: .userInitiated) {
-                print("UserInitiated: \(Thread.current) : \(Task.currentPriority)")
-            }
-//            Task {
-//                print(Thread.current)
-//                print(Task.currentPriority)
-//                await viewModel.fetchImage()
-//            }
-//            Task { // we can have multiple tasks running at the same time.
-//                print(Thread.current)
-//                print(Task.currentPriority)
-//                await viewModel.fetchImage2()
-//            }
         }
     }
 }
