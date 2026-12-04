@@ -9,19 +9,31 @@ import SwiftUI
 
 struct DeepIntoAsyncAndAwait: View {
     @StateObject private var viewModel = AsyncAwaitViewModelDeepDive()
+    @State private var attempt = 0
 
     var body: some View {
-        List(viewModel.steps, id: \.self) { step in
-            Text(step)
+        List {
+            Section {
+                Text("The task pauses at each await. The steps appear as execution resumes.")
+                ForEach(viewModel.steps, id: \.self) { step in
+                    Label(step, systemImage: "checkmark.circle")
+                }
+            } header: {
+                Text("Execution log")
+            } footer: {
+                if viewModel.isRunning {
+                    ProgressView("Waiting for the next step")
+                        .padding(.top, 8)
+                }
+            }
+            Button("Run again", systemImage: "arrow.clockwise") { attempt += 1 }
+                .disabled(viewModel.isRunning)
         }
-        .listStyle(.plain)
         .navigationTitle("Async and await")
-        .task { try? await viewModel.runExample() }
+        .task(id: attempt) { await viewModel.runExample() }
     }
 }
 
-struct DeepIntoAsyncAndAwait_Previews: PreviewProvider {
-    static var previews: some View {
-        DeepIntoAsyncAndAwait()
-    }
+#Preview {
+    NavigationStack { DeepIntoAsyncAndAwait() }
 }

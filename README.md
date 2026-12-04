@@ -1,16 +1,18 @@
 # Concurrency in Swift
 
-I built this project in 2022 to practice Swift concurrency in SwiftUI. When I revisited it, I made the task example run on launch and replaced async thread logs with examples of task priority and main actor isolation.
+I built this project in 2022 to practice Swift concurrency in SwiftUI. The app now opens a directory of four runnable examples, with results shown on screen.
+
+<img src="docs/screenshots/examples.png" width="280" alt="Swift Concurrency directory with four runnable examples">
 
 ## Run locally
 
-Open `ConcurrencyWithSwift/ConcurrencyWithSwift.xcodeproj` in Xcode and run the `ConcurrencyWithSwift` scheme on an iPhone simulator. The app opens the task example and downloads two photos from Picsum. Open the Xcode debug console to see the priority each task reports. Task priority does not determine which task finishes first.
+Open `ConcurrencyWithSwift/ConcurrencyWithSwift.xcodeproj` in Xcode and run the `ConcurrencyWithSwift` scheme on an iPhone simulator. Choose an example from the directory. The photo examples use Picsum and need a network connection.
 
 ## Examples
 
-- [Task groups and concurrent downloads](ConcurrencyWithSwift/ConcurrencyWithSwift/TasksInDepth/TasksInDepth.swift). A task group logs the observed priorities. Two `async let` bindings start the image downloads before the view model awaits their results.
-- [Async and await](ConcurrencyWithSwift/ConcurrencyWithSwift/AsyncAndAwait/DeepIntoAsyncAndAwait.swift). Open the view in Xcode’s Canvas to see the steps appear in order between suspension points. The view model publishes updates on the main actor.
-- [Error handling](ConcurrencyWithSwift/ConcurrencyWithSwift/DoCatch/DoCatchExample.swift). Open the Canvas and tap the text to see a failed `try?` return `nil` and a subsequent `try` complete. The [sample data source](ConcurrencyWithSwift/ConcurrencyWithSwift/DoCatch/DataManager.swift) also shows tuple and `Result` versions of the same operation.
+- [Task groups and concurrent downloads](ConcurrencyWithSwift/ConcurrencyWithSwift/TasksInDepth/TasksInDepth.swift). The task group reports observed priorities on screen. Priority does not determine which task finishes first. Two `async let` bindings start the image downloads before the view model awaits their results.
+- [Async and await](ConcurrencyWithSwift/ConcurrencyWithSwift/AsyncAndAwait/DeepIntoAsyncAndAwait.swift). Watch the execution log fill in between suspension points, then run it again. The view model publishes updates on the main actor.
+- [Error handling](ConcurrencyWithSwift/ConcurrencyWithSwift/DoCatch/DoCatchExample.swift). Tap Run example to see a failed `try?` return `nil` and a subsequent `try` complete. The [sample data source](ConcurrencyWithSwift/ConcurrencyWithSwift/DoCatch/DataManager.swift) also shows tuple and `Result` versions of the same operation.
 - [Three ways to download an image](ConcurrencyWithSwift/ConcurrencyWithSwift/EscapingAndCombine/DataManagerAsync.swift). The callback, Combine publisher, and async function use the same response validation. The [image preview](ConcurrencyWithSwift/ConcurrencyWithSwift/EscapingAndCombine/DownloadImagesExample.swift) runs the async version.
 
 The task and download views own their requests through SwiftUI’s `.task` modifier. When a view goes away, SwiftUI cancels the task.

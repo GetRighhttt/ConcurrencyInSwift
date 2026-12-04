@@ -10,7 +10,7 @@ import Foundation
 
 @MainActor
 final class DoCatchViewModel: ObservableObject {
-    @Published private(set) var text = "Tap to run"
+    @Published private(set) var output: String?
 
     func fetchTitle() {
         let unavailableData = DoCatchDataManager(isActive: false)
@@ -20,9 +20,9 @@ final class DoCatchViewModel: ObservableObject {
         let optionalTitle = try? unavailableData.titleOrThrow()
         do {
             let title = try availableData.titleOrThrow()
-            text = "try? returned \(optionalTitle ?? "nil")\ntry returned \(title)"
+            output = "try? returned \(optionalTitle ?? "nil")\ntry returned \(title)"
         } catch {
-            text = error.localizedDescription
+            output = error.localizedDescription
         }
     }
 }

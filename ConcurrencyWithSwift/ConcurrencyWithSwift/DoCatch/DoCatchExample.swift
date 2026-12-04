@@ -11,16 +11,23 @@ struct DoCatchExample: View {
     @StateObject private var viewModel = DoCatchViewModel()
 
     var body: some View {
-        Text(viewModel.text)
-            .multilineTextAlignment(.center)
-            .frame(width: 200, height: 200)
-            .background(Color.yellow)
-            .onTapGesture { viewModel.fetchTitle() }
+        List {
+            Section("Result") {
+                if let output = viewModel.output {
+                    Text(output)
+                        .font(.body.monospaced())
+                        .textSelection(.enabled)
+                } else {
+                    Text("Run the example to see how each call handles the result.")
+                        .foregroundStyle(.secondary)
+                }
+            }
+            Button("Run example", systemImage: "play") { viewModel.fetchTitle() }
+        }
+        .navigationTitle("Error handling")
     }
 }
 
-struct DoCatchExample_Previews: PreviewProvider {
-    static var previews: some View {
-        DoCatchExample()
-    }
+#Preview {
+    NavigationStack { DoCatchExample() }
 }

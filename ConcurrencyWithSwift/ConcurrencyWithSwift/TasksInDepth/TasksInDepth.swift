@@ -1,18 +1,30 @@
-//
-//  TasksInDepth.swift
-//  ConcurrencyWithSwift
-//
-//  Created by Stefan Bayne on 11/22/22.
-//
-
 import SwiftUI
 
 @MainActor
 final class TasksViewModel: ObservableObject {
+    struct PriorityObservation: Identifiable {
+        let id: String
+        let priority: TaskPriority
+
+        var label: String {
+            switch priority {
+            case .high: "High"
+            case .medium: "Medium"
+            case .low: "Low"
+            case .background: "Background"
+            default: "Raw value \(priority.rawValue)"
+            }
+        }
+    }
+
     @Published private(set) var images: [UIImage] = []
     @Published private(set) var errorMessage: String?
+    @Published private(set) var observations: [PriorityObservation] = []
 
-    func fetchImages() async {
+    func runExample() async {
+        if observations.isEmpty {
+            observations = await collectTaskPriorities()
+        }
         errorMessage = nil
         do {
             async let first = DataManager(photoID: 10).downloadWithAsyncAwait()
@@ -26,47 +38,65 @@ final class TasksViewModel: ObservableObject {
             }
         }
     }
+
+    private func collectTaskPriorities() async -> [PriorityObservation] {
+        await withTaskGroup(of: PriorityObservation.self) { group in
+            group.addTask(priority: .low) {
+                PriorityObservation(id: "Low request", priority: Task.currentPriority)
+            }
+            group.addTask(priority: .high) {
+                PriorityObservation(id: "High request", priority: Task.currentPriority)
+            }
+            var results: [PriorityObservation] = []
+            for await observation in group {
+                results.append(observation)
+            }
+            return results
+        }
+    }
 }
 
 struct TasksInDepth: View {
     @StateObject private var viewModel = TasksViewModel()
+    @State private var attempt = 0
 
     var body: some View {
-        VStack {
-            if let error = viewModel.errorMessage {
-                Text(error)
-            } else if viewModel.images.isEmpty {
-                ProgressView("Downloading images")
-            } else {
-                ForEach(viewModel.images.indices, id: \.self) { index in
-                    Image(uiImage: viewModel.images[index])
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 200, height: 200)
+        List {
+            Section {
+                ForEach(viewModel.observations) { observation in
+                    LabeledContent(observation.id, value: observation.label)
                 }
+            } header: {
+                Text("Observed priorities")
+            } footer: {
+                Text("Task priority does not determine completion order.")
             }
-        }
-        .task {
-            await logTaskPriorities()
-            await viewModel.fetchImages()
-        }
-    }
 
-    /// Logs observed priority because scheduling order can change between runs.
-    private func logTaskPriorities() async {
-        await withTaskGroup(of: Void.self) { group in
-            group.addTask(priority: .low) {
-                print("Low request: \(Task.currentPriority)")
-            }
-            group.addTask(priority: .high) {
-                print("High request: \(Task.currentPriority)")
+            Section {
+                if let error = viewModel.errorMessage {
+                    Text(error).foregroundStyle(.secondary)
+                    Button("Try again") { attempt += 1 }
+                } else if viewModel.images.isEmpty {
+                    ProgressView("Downloading photos")
+                } else {
+                    ForEach(viewModel.images.indices, id: \.self) { index in
+                        Image(uiImage: viewModel.images[index])
+                            .resizable()
+                            .scaledToFit()
+                            .accessibilityLabel("Downloaded sample photo \(index + 1)")
+                    }
+                }
+            } header: {
+                Text("Parallel downloads")
+            } footer: {
+                Text("Two async let bindings start both requests before the task awaits their results.")
             }
         }
+        .navigationTitle("Concurrent tasks")
+        .task(id: attempt) { await viewModel.runExample() }
     }
 }
 
-struct TasksInDepth_Previews: PreviewProvider {
-    static var previews: some View {
-        TasksInDepth()
-    }
+#Preview {
+    NavigationStack { TasksInDepth() }
 }

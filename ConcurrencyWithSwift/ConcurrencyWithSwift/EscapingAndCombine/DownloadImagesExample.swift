@@ -9,26 +9,29 @@ import SwiftUI
 
 struct DownloadImagesExample: View {
     @StateObject private var viewModel = DownloadViewModel()
+    @State private var attempt = 0
 
     var body: some View {
-        Group {
-            if let image = viewModel.image {
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 200, height: 200)
-            } else if let error = viewModel.errorMessage {
-                Text(error)
-            } else {
-                ProgressView("Downloading image")
+        List {
+            Section("Response") {
+                if let image = viewModel.image {
+                    Image(uiImage: image)
+                        .resizable()
+                        .scaledToFit()
+                        .accessibilityLabel("Downloaded sample photo")
+                } else if let error = viewModel.errorMessage {
+                    Text(error).foregroundStyle(.secondary)
+                    Button("Try again") { attempt += 1 }
+                } else {
+                    ProgressView("Downloading image")
+                }
             }
         }
-        .task { await viewModel.fetchImage() }
+        .navigationTitle("Async image loading")
+        .task(id: attempt) { await viewModel.fetchImage() }
     }
 }
 
-struct DownloadImagesExample_Previews: PreviewProvider {
-    static var previews: some View {
-        DownloadImagesExample()
-    }
+#Preview {
+    NavigationStack { DownloadImagesExample() }
 }
