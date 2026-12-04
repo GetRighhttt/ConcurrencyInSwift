@@ -6,7 +6,7 @@ I built this project in 2022 to practice Swift concurrency in SwiftUI. The app n
 
 ## Run locally
 
-Open `ConcurrencyWithSwift/ConcurrencyWithSwift.xcodeproj` in Xcode and run the `ConcurrencyWithSwift` scheme on an iPhone simulator. Choose an example from the directory. The photo examples use Picsum and need a network connection.
+Open `ConcurrencyWithSwift/ConcurrencyWithSwift.xcodeproj` in Xcode and run the `ConcurrencyWithSwift` scheme on an iPhone or iPad simulator running iOS 16.1 or later. Choose an example from the directory. The photo examples use Picsum and need a network connection.
 
 ## Examples
 
@@ -14,6 +14,8 @@ Open `ConcurrencyWithSwift/ConcurrencyWithSwift.xcodeproj` in Xcode and run the 
 - [Async and await](ConcurrencyWithSwift/ConcurrencyWithSwift/AsyncAndAwait/DeepIntoAsyncAndAwait.swift). Watch the execution log fill in between suspension points, then run it again. The view model publishes updates on the main actor.
 - [Error handling](ConcurrencyWithSwift/ConcurrencyWithSwift/DoCatch/DoCatchExample.swift). Tap Run example to see a failed `try?` return `nil` and a subsequent `try` complete. The [sample data source](ConcurrencyWithSwift/ConcurrencyWithSwift/DoCatch/DataManager.swift) also shows tuple and `Result` versions of the same operation.
 - [Three ways to download an image](ConcurrencyWithSwift/ConcurrencyWithSwift/EscapingAndCombine/DataManagerAsync.swift). The callback, Combine publisher, and async function use the same response validation. The [image preview](ConcurrencyWithSwift/ConcurrencyWithSwift/EscapingAndCombine/DownloadImagesExample.swift) runs the async version.
+
+The SwiftUI screens use observable view models for results, loading, and errors. `DataManager` contains the image request and response validation. There are no API keys or third-party package dependencies.
 
 The task and download views own their requests through SwiftUI’s `.task` modifier. When a view goes away, SwiftUI cancels the task.
 
