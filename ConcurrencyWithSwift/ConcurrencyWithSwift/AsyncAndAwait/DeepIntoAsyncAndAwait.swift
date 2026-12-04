@@ -8,6 +8,9 @@
 import SwiftUI
 
 /// Displays execution steps as they resume after each suspension point.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2022-11-21
 struct DeepIntoAsyncAndAwait: View {
     @StateObject private var viewModel = AsyncAwaitViewModelDeepDive()
     @State private var attempt = 0

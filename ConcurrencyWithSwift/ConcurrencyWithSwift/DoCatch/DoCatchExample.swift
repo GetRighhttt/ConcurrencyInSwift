@@ -8,6 +8,9 @@
 import SwiftUI
 
 /// Shows how try? and try handle results from the same sample data source.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2022-11-21
 struct DoCatchExample: View {
     @StateObject private var viewModel = DoCatchViewModel()
 

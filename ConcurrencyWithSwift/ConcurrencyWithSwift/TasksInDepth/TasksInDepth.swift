@@ -1,6 +1,9 @@
 import SwiftUI
 
 /// Records the task priorities reported at runtime and starts both photo requests before awaiting their results.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2022-11-22
 @MainActor
 final class TasksViewModel: ObservableObject {
     struct PriorityObservation: Identifiable {

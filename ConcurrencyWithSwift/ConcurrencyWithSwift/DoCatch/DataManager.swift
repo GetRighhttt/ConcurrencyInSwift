@@ -8,6 +8,9 @@
 import Foundation
 
 /// Uses sample data to compare optional, Result, and throwing error handling without a network request.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2022-11-21
 struct DoCatchDataManager {
     var isActive = true
 

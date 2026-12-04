@@ -9,6 +9,9 @@ import Combine
 import UIKit
 
 /// Publishes a downloaded photo or a request error and drops results after cancellation.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2022-11-21
 @MainActor
 final class DownloadViewModel: ObservableObject {
     @Published private(set) var image: UIImage?

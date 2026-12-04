@@ -8,6 +8,9 @@
 import SwiftUI
 
 /// Publishes the example's progress on the main actor across two cancellable waits.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2022-11-21
 @MainActor
 final class AsyncAwaitViewModelDeepDive: ObservableObject {
     @Published private(set) var steps: [String] = []

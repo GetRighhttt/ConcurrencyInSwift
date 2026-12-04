@@ -1,6 +1,9 @@
 import SwiftUI
 
 /// Links to the four lessons so each example can run on its own screen.
+///
+/// - Author: Stefan Bayne
+/// - Since: 2022-11-21
 struct ContentView: View {
     var body: some View {
         NavigationStack {
