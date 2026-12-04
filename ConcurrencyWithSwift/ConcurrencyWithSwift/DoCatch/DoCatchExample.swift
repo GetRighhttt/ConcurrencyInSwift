@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// Shows how try? and try handle results from the same sample data source.
 struct DoCatchExample: View {
     @StateObject private var viewModel = DoCatchViewModel()
 

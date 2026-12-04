@@ -8,6 +8,7 @@
 import Combine
 import UIKit
 
+/// Uses the same image response validation for callback, Combine, and async downloads.
 struct DataManager {
     private let url: URL
 

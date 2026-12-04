@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// Records the task priorities reported at runtime and starts both photo requests before awaiting their results.
 @MainActor
 final class TasksViewModel: ObservableObject {
     struct PriorityObservation: Identifiable {
@@ -56,6 +57,7 @@ final class TasksViewModel: ObservableObject {
     }
 }
 
+/// Displays task priorities separately from the results of the parallel downloads.
 struct TasksInDepth: View {
     @StateObject private var viewModel = TasksViewModel()
     @State private var attempt = 0

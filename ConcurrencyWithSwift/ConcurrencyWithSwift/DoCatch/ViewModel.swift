@@ -8,6 +8,7 @@
 import Combine
 import Foundation
 
+/// Runs the error-handling calls and formats their results for the lesson.
 @MainActor
 final class DoCatchViewModel: ObservableObject {
     @Published private(set) var output: String?

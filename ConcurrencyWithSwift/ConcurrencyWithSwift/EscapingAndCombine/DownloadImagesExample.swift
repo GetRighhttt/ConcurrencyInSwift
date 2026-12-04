@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// Uses the async download to demonstrate progress, success, and retry.
 struct DownloadImagesExample: View {
     @StateObject private var viewModel = DownloadViewModel()
     @State private var attempt = 0

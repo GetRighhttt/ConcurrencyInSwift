@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// Publishes the example's progress on the main actor across two cancellable waits.
 @MainActor
 final class AsyncAwaitViewModelDeepDive: ObservableObject {
     @Published private(set) var steps: [String] = []

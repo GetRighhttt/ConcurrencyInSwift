@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// Opens the directory of runnable Swift concurrency examples.
 @main
 struct ConcurrencyWithSwiftApp: App {
     var body: some Scene {

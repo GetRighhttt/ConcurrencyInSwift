@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+/// Displays execution steps as they resume after each suspension point.
 struct DeepIntoAsyncAndAwait: View {
     @StateObject private var viewModel = AsyncAwaitViewModelDeepDive()
     @State private var attempt = 0

@@ -7,6 +7,7 @@
 
 import Foundation
 
+/// Uses sample data to compare optional, Result, and throwing error handling without a network request.
 struct DoCatchDataManager {
     var isActive = true
 

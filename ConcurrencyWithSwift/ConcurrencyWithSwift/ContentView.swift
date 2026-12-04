@@ -1,5 +1,6 @@
 import SwiftUI
 
+/// Links to the four lessons so each example can run on its own screen.
 struct ContentView: View {
     var body: some View {
         NavigationStack {
