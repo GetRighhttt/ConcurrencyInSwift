@@ -2,11 +2,13 @@
 
 I built this project in 2022 to practice Swift concurrency in SwiftUI. The app now opens a directory of four runnable examples, with results shown on screen.
 
+## Screenshot
+
 <img src="docs/screenshots/examples.png" width="280" alt="Swift Concurrency directory with four runnable examples">
 
 ## Run locally
 
-Open `ConcurrencyWithSwift/ConcurrencyWithSwift.xcodeproj` in Xcode and run the `ConcurrencyWithSwift` scheme on an iPhone or iPad simulator running iOS 16.1 or later. Choose an example from the directory. The photo examples use Picsum and need a network connection.
+Open `ConcurrencyWithSwift/ConcurrencyWithSwift.xcodeproj` in Xcode and run the `ConcurrencyWithSwift` scheme on an iPhone or iPad simulator running iOS 16.1 or later. Choose an example from the directory to see its output in the app. The photo examples use Lorem Picsum and need a network connection.
 
 ## Examples
 
