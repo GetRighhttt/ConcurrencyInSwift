@@ -1,5 +1,7 @@
 # Concurrency in Swift
 
+![Three glowing orange signals converge into one on a plum timeline](docs/readme-header.jpg)
+
 I built this project in 2022 to practice Swift concurrency in SwiftUI. The app now opens a directory of four runnable examples, with results shown on screen.
 
 ## Screenshot
