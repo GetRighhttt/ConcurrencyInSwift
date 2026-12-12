@@ -1,3 +1,10 @@
+//
+//  TasksInDepth.swift
+//  ConcurrencyInSwift
+//
+//  Created by Stefan Bayne on 11/22/22.
+//
+
 import SwiftUI
 
 /// Records the task priorities reported at runtime and starts both photo requests before awaiting their results.
