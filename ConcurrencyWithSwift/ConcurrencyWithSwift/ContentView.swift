@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-/// Links to the four lessons so each example can run on its own screen.
+/// Links to the concurrency lessons so each example can run on its own screen.
 ///
 /// - Author: Stefan Bayne
 /// - Since: 2022-11-21
@@ -25,6 +25,11 @@ struct ContentView: View {
                         TasksInDepth()
                     } label: {
                         lesson("Concurrent tasks", "Inspect task priorities and download two photos in parallel.", symbol: "arrow.triangle.branch")
+                    }
+                    NavigationLink {
+                        TaskOwnershipExample()
+                    } label: {
+                        lesson("Task ownership", "Compare a single task with a scoped receipt scan.", symbol: "checklist")
                     }
                     NavigationLink {
                         DoCatchExample()
